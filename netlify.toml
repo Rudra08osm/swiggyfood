@@ -1,0 +1,9 @@
+# The site's pages live in tiffin_connect/, so publish that folder as the root.
+[build]
+  publish = "tiffin_connect"
+
+# Keep links to the old /tiffin_connect/... addresses working.
+[[redirects]]
+  from = "/tiffin_connect/*"
+  to = "/:splat"
+  status = 301
