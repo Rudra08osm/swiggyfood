@@ -1,0 +1,10 @@
+/tiffin_connect/*  /:splat  301
+/tiffin_connect    /        301
+/login             /login_tiffin_connect/code.html  302
+/login_tiffin_connect  /login_tiffin_connect/code.html  302
+/student           /student_workspace_tiffin_connect/code.html  302
+/student_workspace_tiffin_connect  /student_workspace_tiffin_connect/code.html  302
+/tiffin-maker      /tiffin_maker_workspace_tiffin_connect/code.html  302
+/tiffin_maker_workspace_tiffin_connect  /tiffin_maker_workspace_tiffin_connect/code.html  302
+/delivery          /delivery_partner_workspace_tiffin_connect/code.html  302
+/delivery_partner_workspace_tiffin_connect  /delivery_partner_workspace_tiffin_connect/code.html  302
