@@ -1,0 +1,54 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "tiffin_connect"
+
+[[redirects]]
+  from = "/tiffin_connect/*"
+  to = "/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/tiffin_connect"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/login"
+  to = "/login_tiffin_connect/code.html"
+  status = 302
+
+[[redirects]]
+  from = "/login_tiffin_connect"
+  to = "/login_tiffin_connect/code.html"
+  status = 302
+
+[[redirects]]
+  from = "/student"
+  to = "/student_workspace_tiffin_connect/code.html"
+  status = 302
+
+[[redirects]]
+  from = "/student_workspace_tiffin_connect"
+  to = "/student_workspace_tiffin_connect/code.html"
+  status = 302
+
+[[redirects]]
+  from = "/tiffin-maker"
+  to = "/tiffin_maker_workspace_tiffin_connect/code.html"
+  status = 302
+
+[[redirects]]
+  from = "/tiffin_maker_workspace_tiffin_connect"
+  to = "/tiffin_maker_workspace_tiffin_connect/code.html"
+  status = 302
+
+[[redirects]]
+  from = "/delivery"
+  to = "/delivery_partner_workspace_tiffin_connect/code.html"
+  status = 302
+
+[[redirects]]
+  from = "/delivery_partner_workspace_tiffin_connect"
+  to = "/delivery_partner_workspace_tiffin_connect/code.html"
+  status = 302
