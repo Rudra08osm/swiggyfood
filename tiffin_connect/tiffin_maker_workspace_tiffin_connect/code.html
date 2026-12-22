@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiffin Maker Workspace — Tiffin Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#A8E7C5',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'tertiary': '#713638',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#8D4D4E',
+        'on-tertiary-container': '#FFCFCE',
+        'success': '#1B6E3E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#093B1E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8FAF6',
+        'on-background': '#191C1A',
+        'surface': '#F8FAF6',
+        'surface-dim': '#D8DBD7',
+        'surface-bright': '#F8FAF6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F0',
+        'surface-container': '#ECEEEA',
+        'surface-container-high': '#E7E9E5',
+        'surface-container-highest': '#E1E3DF',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#BFC9C1',
+        'inverse-surface': '#2E312F',
+        'inverse-on-surface': '#EFF1ED',
+        'inverse-primary': '#95D4B3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <a href="../login_tiffin_connect/code.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lunch_dining</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Tiffin Connect</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Local meals for campus life</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-2">
+          <a href="../student_workspace_tiffin_connect/code.html" class="rounded-full px-4 py-2 font-body text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Students</span>
+          </a>
+          <a href="../tiffin_maker_workspace_tiffin_connect/code.html" aria-current="page" class="rounded-full px-4 py-2 font-body text-label-lg bg-primary/10 text-primary">
+            <span data-design-text-token="label-lg">Tiffin makers</span>
+          </a>
+          <a href="../delivery_partner_workspace_tiffin_connect/code.html" class="rounded-full px-4 py-2 font-body text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Delivery partners</span>
+          </a>
+        </nav>
+
+        <a href="../login_tiffin_connect/code.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface px-5 py-2.5 transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Switch role</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-10 flex flex-col gap-8">
+
+      <!-- Header + Kitchen Selector -->
+      <section class="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/50 pb-6">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Today in the kitchen.
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Update daily tiffins, track campus prep queues, and review student ratings.
+          </p>
+        </div>
+
+        <label class="flex flex-col gap-1 min-w-64">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Active kitchen</span>
+          <select id="kitchen-select" class="rounded-md bg-surface-container-lowest border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            <option value="Ghar Ki Rasoi">Ghar Ki Rasoi</option>
+            <option value="The Masala Box">The Masala Box</option>
+            <option value="Green Tiffin Co.">Green Tiffin Co.</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Menu Items + Add a Meal Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kitchen Menu Items List -->
+        <section class="lg:col-span-7 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-3">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kitchen menu items</h2>
+            <span id="menu-count-badge" class="rounded-full bg-surface-container-low px-3 py-1 font-body text-label-sm text-on-surface-variant">2 active meals</span>
+          </div>
+
+          <div id="kitchen-menu-list" class="flex flex-col gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Add a Meal Form -->
+        <section class="lg:col-span-5 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Add a meal</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Publish a new tiffin to today&#39;s campus menu.</p>
+          </div>
+
+          <form id="add-meal-form" class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Meal name</span>
+              <input id="new-meal-name" type="text" required placeholder="e.g. Rajma Chawal Bowl" class="rounded-md bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Type</span>
+                <select id="new-meal-type" class="rounded-md bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface">
+                  <option value="Veg">Veg</option>
+                  <option value="Non-veg">Non-veg</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Price (₹)</span>
+                <input id="new-meal-price" type="number" required min="40" max="400" placeholder="90" class="rounded-md bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface tabular-nums">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Description</span>
+              <textarea id="new-meal-desc" rows="2" placeholder="Slow-cooked kidney beans with jeera rice and onion salad." class="rounded-md bg-surface-container-low border border-outline-variant px-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant/60"></textarea>
+            </label>
+
+            <button type="submit" class="rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Save meal</span>
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Live Order Prep Queue + Student Feedback -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Live Order Prep Queue -->
+        <section class="lg:col-span-7 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Live order prep queue</h2>
+            </div>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums">North Campus · Mon</span>
+          </div>
+
+          <div id="prep-queue-list" class="flex flex-col gap-3">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Student Feedback -->
+        <section class="lg:col-span-5 rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col gap-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Student feedback</h2>
+          <div id="feedback-list" class="flex flex-col gap-3">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Featured Campus Menu Showcase (moved from Landing Page) -->
+      <section class="rounded-xl bg-surface-container-low border border-outline-variant/50 p-6 md:p-8 flex flex-col gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="inline-flex items-center w-fit gap-2 rounded-full bg-secondary-container text-on-secondary-container px-3.5 py-1 font-body text-label-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">skillet</span>
+              <span>FOR TIFFIN MAKERS · LIVE ON CAMPUS</span>
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              On the menu — A little taste of home.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              Manage today&#39;s menu items, track the live prep queue, and read direct student feedback. Here&#39;s how featured North Campus meals appear to students setting per-meal budgets.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-mono-md rounded-full bg-surface-container-lowest border border-outline-variant/60 px-3.5 py-1.5 text-on-surface tabular-nums">12:30–13:15 slots</span>
+            <span class="font-mono text-mono-md rounded-full bg-success-container px-3.5 py-1.5 text-on-success-container tabular-nums">From ₹95 / meal</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="images/image_2.png" alt="Homestyle Veg Thali with dal, rice, rotis and sabzi" class="w-full h-44 object-cover">
+              <div class="p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-success-container text-on-success-container px-3 py-1 font-body text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span>Veg</span>
+                  </span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Ghar Ki Rasoi</span>
+                </div>
+                <h3 class="font-body text-title-lg text-on-surface">Homestyle Veg Thali</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Student budget favourite · ₹95 + shared delivery</p>
+              </div>
+            </div>
+            <footer class="px-5 py-3.5 border-t border-outline-variant/40 flex items-center justify-between gap-3">
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹95 / meal</span>
+              <span class="font-body text-label-sm text-primary">Featured</span>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="images/image_3.png" alt="Chicken Curry and steamed basmati rice" class="w-full h-44 object-cover">
+              <div class="p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-body text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-on-tertiary-container" aria-hidden="true"></span>
+                    <span>Non-veg</span>
+                  </span>
+                  <span class="font-body text-label-sm text-on-surface-variant">The Masala Box</span>
+                </div>
+                <h3 class="font-body text-title-lg text-on-surface">Chicken Curry &amp; Rice</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Top protein pick · ₹125 + shared delivery</p>
+              </div>
+            </div>
+            <footer class="px-5 py-3.5 border-t border-outline-variant/40 flex items-center justify-between gap-3">
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹125 / meal</span>
+              <span class="font-body text-label-sm text-primary">Featured</span>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <img src="images/image_4.png" alt="Paneer Protein Bowl with grilled paneer and mint chutney" class="w-full h-44 object-cover">
+              <div class="p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-success-container text-on-success-container px-3 py-1 font-body text-label-sm">
+                    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span>Veg</span>
+                  </span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Green Tiffin Co.</span>
+                </div>
+                <h3 class="font-body text-title-lg text-on-surface">Paneer Protein Bowl</h3>
+                <p class="font-body text-body-md text-on-surface-variant">High-protein veg option · ₹109 + shared delivery</p>
+              </div>
+            </div>
+            <footer class="px-5 py-3.5 border-t border-outline-variant/40 flex items-center justify-between gap-3">
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">₹109 / meal</span>
+              <span class="font-body text-label-sm text-primary">Featured</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container border-t border-outline-variant/60 py-8">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Tiffin Connect</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Sample data only. No live login, payments or database. Changes reset when you reload.
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="../login_tiffin_connect/code.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary">Sign in</a>
+          <a href="../student_workspace_tiffin_connect/code.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary">Students</a>
+          <a href="../tiffin_maker_workspace_tiffin_connect/code.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary">Tiffin makers</a>
+          <a href="../delivery_partner_workspace_tiffin_connect/code.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary">Delivery partners</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var kitchens = {
+        'Ghar Ki Rasoi': {
+          menu: [
+            { name: 'Homestyle Veg Thali', type: 'Veg', price: 95, desc: 'Dal tadka, jeera rice, 3 phulkas, seasonal sabzi, and kachumber.' },
+            { name: 'Dal Khichdi Comfort Bowl', type: 'Veg', price: 85, desc: 'Ghee-tempered moong dal khichdi with curd and roasted papad.' }
+          ],
+          queue: [
+            { student: 'Aanya Sharma', meal: 'Homestyle Veg Thali', slot: '12:30', status: 'Packing' },
+            { student: 'Dev Rao', meal: 'Homestyle Veg Thali', slot: '12:30', status: 'Prepping' }
+          ],
+          feedback: [
+            { student: 'Aanya Sharma', rating: '5 / 5', comment: 'Rotis stayed soft and warm right until my 12:30 break.' },
+            { student: 'Rohan Verma', rating: '4 / 5', comment: 'Great portion size for ₹95.' }
+          ]
+        },
+        'The Masala Box': {
+          menu: [
+            { name: 'Chicken Curry & Rice', type: 'Non-veg', price: 125, desc: 'Slow-simmered homestyle chicken curry over steamed basmati rice.' },
+            { name: 'Egg Bhurji & 3 Parathas', type: 'Non-veg', price: 105, desc: 'Spiced scrambled eggs with flaky whole-wheat parathas.' }
+          ],
+          queue: [
+            { student: 'Isha Sen', meal: 'Chicken Curry & Rice', slot: '12:45', status: 'Prepping' }
+          ],
+          feedback: [
+            { student: 'Dev Rao', rating: '5 / 5', comment: 'Best homestyle chicken curry near North Campus.' }
+          ]
+        },
+        'Green Tiffin Co.': {
+          menu: [
+            { name: 'Paneer Protein Bowl', type: 'Veg', price: 109, desc: 'Grilled spiced paneer, roasted chickpeas, brown rice, and mint chutney.' }
+          ],
+          queue: [
+            { student: 'Aanya Sharma', meal: 'Paneer Protein Bowl', slot: '13:00', status: 'Ready for pickup' }
+          ],
+          feedback: [
+            { student: 'Isha Sen', rating: '5 / 5', comment: 'Fresh mint chutney and generous paneer cubes.' }
+          ]
+        }
+      };
+
+      var currentKitchen = 'Ghar Ki Rasoi';
+
+      function renderKitchen() {
+        var data = kitchens[currentKitchen];
+        var menuList = document.getElementById('kitchen-menu-list');
+        menuList.innerHTML = '';
+        document.getElementById('menu-count-badge').textContent = data.menu.length + ' active meal' + (data.menu.length === 1 ? '' : 's');
+
+        data.menu.forEach(function (item, idx) {
+          var row = document.createElement('div');
+          row.className = 'rounded-md bg-surface-container-low border border-outline-variant/40 p-4 flex flex-wrap items-center justify-between gap-4';
+          var badgeClass = item.type === 'Veg' ? 'bg-success-container text-on-success-container' : 'bg-tertiary-container text-on-tertiary-container';
+          row.innerHTML =
+            '<div class="flex flex-col gap-1 max-w-md">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="rounded-full px-2.5 py-0.5 font-body text-label-sm ' + badgeClass + '">' + item.type + '</span>' +
+                '<span class="font-mono text-mono-md text-on-surface tabular-nums">₹' + item.price + '</span>' +
+              '</div>' +
+              '<h3 class="font-body text-title-md text-on-surface">' + item.name + '</h3>' +
+              '<p class="font-body text-body-md text-on-surface-variant">' + item.desc + '</p>' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" data-edit-idx="' + idx + '" class="edit-item-btn rounded-full bg-surface-container-lowest border border-outline-variant px-4 py-1.5 font-body text-label-lg text-on-surface hover:bg-surface-container-high">Edit</button>' +
+              '<button type="button" data-remove-idx="' + idx + '" class="remove-item-btn rounded-full bg-error-container text-on-error-container px-4 py-1.5 font-body text-label-lg hover:bg-error hover:text-on-error">Remove</button>' +
+            '</div>';
+          menuList.appendChild(row);
+        });
+
+        document.querySelectorAll('.remove-item-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-remove-idx'));
+            data.menu.splice(idx, 1);
+            renderKitchen();
+          });
+        });
+
+        document.querySelectorAll('.edit-item-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-edit-idx'));
+            var item = data.menu[idx];
+            document.getElementById('new-meal-name').value = item.name;
+            document.getElementById('new-meal-type').value = item.type;
+            document.getElementById('new-meal-price').value = item.price;
+            document.getElementById('new-meal-desc').value = item.desc;
+            data.menu.splice(idx, 1);
+            renderKitchen();
+          });
+        });
+
+        var queueList = document.getElementById('prep-queue-list');
+        queueList.innerHTML = '';
+        data.queue.forEach(function (q) {
+          var qRow = document.createElement('div');
+          qRow.className = 'rounded-md bg-surface-container-low border border-outline-variant/40 p-4 flex items-center justify-between gap-3';
+          qRow.innerHTML =
+            '<div>' +
+              '<p class="font-body text-title-md text-on-surface">' + q.meal + '</p>' +
+              '<p class="font-body text-label-sm text-on-surface-variant">' + q.student + ' · Slot <span class="font-mono">' + q.slot + '</span></p>' +
+            '</div>' +
+            '<span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-body text-label-sm">' + q.status + '</span>';
+          queueList.appendChild(qRow);
+        });
+
+        var fbList = document.getElementById('feedback-list');
+        fbList.innerHTML = '';
+        data.feedback.forEach(function (f) {
+          var fRow = document.createElement('div');
+          fRow.className = 'rounded-md bg-surface-container-low border border-outline-variant/40 p-4 flex flex-col gap-1';
+          fRow.innerHTML =
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-body text-label-lg text-on-surface">' + f.student + '</span>' +
+              '<span class="font-mono text-mono-md text-primary tabular-nums">' + f.rating + '</span>' +
+            '</div>' +
+            '<p class="font-body text-body-md text-on-surface-variant">' + f.comment + '</p>';
+          fbList.appendChild(fRow);
+        });
+      }
+
+      document.getElementById('kitchen-select').addEventListener('change', function (e) {
+        currentKitchen = e.target.value;
+        renderKitchen();
+      });
+
+      document.getElementById('add-meal-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('new-meal-name').value.trim();
+        var type = document.getElementById('new-meal-type').value;
+        var price = Number(document.getElementById('new-meal-price').value);
+        var desc = document.getElementById('new-meal-desc').value.trim() || 'Freshly prepared campus tiffin.';
+        if (!name || !price) return;
+        kitchens[currentKitchen].menu.push({ name: name, type: type, price: price, desc: desc });
+        e.target.reset();
+        renderKitchen();
+      });
+
+      renderKitchen();
+    })();
+  </script>
+
+
+</body></html>

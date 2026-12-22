@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Tiffin Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#A8E7C5',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'tertiary': '#713638',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#8D4D4E',
+        'on-tertiary-container': '#FFCFCE',
+        'success': '#1B6E3E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#093B1E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8FAF6',
+        'on-background': '#191C1A',
+        'surface': '#F8FAF6',
+        'surface-dim': '#D8DBD7',
+        'surface-bright': '#F8FAF6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F0',
+        'surface-container': '#ECEEEA',
+        'surface-container-high': '#E7E9E5',
+        'surface-container-highest': '#E1E3DF',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#BFC9C1',
+        'inverse-surface': '#2E312F',
+        'inverse-on-surface': '#EFF1ED',
+        'inverse-primary': '#95D4B3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Auth Header -->
+    <header class="border-b border-outline-variant/60 bg-surface">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <a href="code.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lunch_dining</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Tiffin Connect</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Local meals for campus life</span>
+          </div>
+        </a>
+
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container text-on-secondary-container px-4 py-1.5 font-body text-label-sm tracking-wide">
+          THE CAMPUS TIFFIN CLUB
+        </span>
+      </div>
+    </header>
+
+    <!-- Centered Login Card -->
+    <main class="flex-1 flex items-center justify-center px-6 py-12">
+      <section class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-8 shadow-sm flex flex-col gap-6">
+        <div class="flex flex-col gap-1.5">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Sign in to Tiffin Connect
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Choose your role to open your dedicated campus workspace.
+          </p>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Log in as</span>
+          <div role="radiogroup" aria-label="Account role" class="grid grid-cols-3 gap-3">
+            <button type="button" role="radio" aria-checked="true" data-role="student" class="role-card rounded-md border-2 border-primary bg-primary/10 p-3.5 flex flex-col items-center gap-1.5 text-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">school</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-primary">Student</span>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-role="tiffin-maker" class="role-card rounded-md border border-outline-variant bg-surface-container-low p-3.5 flex flex-col items-center gap-1.5 text-center hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">skillet</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Tiffin maker</span>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-role="delivery-partner" class="role-card rounded-md border border-outline-variant bg-surface-container-low p-3.5 flex flex-col items-center gap-1.5 text-center hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">directions_bike</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Partner</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Role Context Banner -->
+        <div id="role-summary" class="rounded-md bg-surface-container-low border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span id="role-summary-title" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Student workspace</span>
+            <span id="role-summary-desc" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Sample account: Aanya Sharma · North Campus</span>
+          </div>
+          <span id="role-summary-badge" class="rounded-full bg-success-container text-on-success-container px-3 py-1 font-body text-label-sm">Separate view</span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span id="id-label" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Campus email or student ID</span>
+            <input id="login-email" type="email" required value="aanya.sharma@northcampus.edu" class="rounded-md bg-surface-container-low border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </label>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="login-password" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Password</label>
+              <button id="forgot-btn" type="button" class="font-body text-label-sm text-primary hover:underline">Forgot password?</button>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required value="campus-tiffin" class="w-full rounded-md bg-surface-container-low border border-outline-variant pl-3.5 pr-11 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-high">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="forgot-note" class="font-body text-label-sm text-on-surface-variant" hidden>
+            Sample mode uses pre-filled demo credentials—just click the button below to open your workspace.
+          </p>
+
+          <button id="login-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-1 w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="login-submit-text" data-design-text-token="label-lg" class="font-body text-label-lg">Continue as Student</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Subtle Footer Note -->
+    <footer class="bg-surface-container border-t border-outline-variant/60 py-6">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Sample data only. No live login, payments or database. Changes reset when you reload.
+        </span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">
+          Tiffin Connect · Local meals for campus life
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var roles = {
+        'student': {
+          title: 'Student workspace',
+          desc: 'Sample account: Aanya Sharma · North Campus',
+          label: 'Campus email or student ID',
+          email: 'aanya.sharma@northcampus.edu',
+          cta: 'Continue as Student',
+          target: '../student_workspace_tiffin_connect/code.html'
+        },
+        'tiffin-maker': {
+          title: 'Tiffin maker workspace',
+          desc: 'Sample kitchen: Ghar Ki Rasoi · North Campus',
+          label: 'Kitchen email or partner ID',
+          email: 'kitchen@gharkirasoi.in',
+          cta: 'Continue as Tiffin maker',
+          target: '../tiffin_maker_workspace_tiffin_connect/code.html'
+        },
+        'delivery-partner': {
+          title: 'Delivery partner workspace',
+          desc: 'Sample runner: Meera Patel · Campus Fleet',
+          label: 'Partner email or runner ID',
+          email: 'meera.patel@tiffinconnect.in',
+          cta: 'Continue as Delivery partner',
+          target: '../delivery_partner_workspace_tiffin_connect/code.html'
+        }
+      };
+
+      var activeRole = 'student';
+
+      function setRole(roleKey) {
+        if (!roles[roleKey]) return;
+        activeRole = roleKey;
+        var cfg = roles[roleKey];
+
+        document.querySelectorAll('.role-card').forEach(function (card) {
+          var isSelected = card.getAttribute('data-role') === roleKey;
+          card.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          var icon = card.querySelector('.material-symbols-outlined');
+          var text = card.querySelector('[data-design-text-token]');
+          if (isSelected) {
+            card.className = 'role-card rounded-md border-2 border-primary bg-primary/10 p-3.5 flex flex-col items-center gap-1.5 text-center transition-colors duration-state-change';
+            icon.className = 'material-symbols-outlined text-title-lg text-primary';
+            text.className = 'font-body text-label-lg text-primary';
+          } else {
+            card.className = 'role-card rounded-md border border-outline-variant bg-surface-container-low p-3.5 flex flex-col items-center gap-1.5 text-center hover:border-primary transition-colors duration-state-change';
+            icon.className = 'material-symbols-outlined text-title-lg text-on-surface-variant';
+            text.className = 'font-body text-label-lg text-on-surface';
+          }
+        });
+
+        document.getElementById('role-summary-title').textContent = cfg.title;
+        document.getElementById('role-summary-desc').textContent = cfg.desc;
+        document.getElementById('id-label').textContent = cfg.label;
+        document.getElementById('login-email').value = cfg.email;
+        document.getElementById('login-submit-text').textContent = cfg.cta;
+      }
+
+      document.querySelectorAll('.role-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          setRole(card.getAttribute('data-role'));
+        });
+      });
+
+      document.getElementById('toggle-password').addEventListener('click', function () {
+        var input = document.getElementById('login-password');
+        var icon = document.getElementById('toggle-password-icon');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility_off';
+          this.setAttribute('aria-label', 'Hide password');
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility';
+          this.setAttribute('aria-label', 'Show password');
+        }
+      });
+
+      document.getElementById('forgot-btn').addEventListener('click', function () {
+        var note = document.getElementById('forgot-note');
+        note.hidden = !note.hidden;
+      });
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = roles[activeRole].target;
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initialRole = params.get('role');
+      if (initialRole && roles[initialRole]) {
+        setRole(initialRole);
+      }
+    })();
+  </script>
+
+
+</body></html>

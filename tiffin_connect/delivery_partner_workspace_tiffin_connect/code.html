@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Partner Workspace — Tiffin Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#A8E7C5',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#663500',
+        'tertiary': '#713638',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#8D4D4E',
+        'on-tertiary-container': '#FFCFCE',
+        'success': '#1B6E3E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#093B1E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8FAF6',
+        'on-background': '#191C1A',
+        'surface': '#F8FAF6',
+        'surface-dim': '#D8DBD7',
+        'surface-bright': '#F8FAF6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F0',
+        'surface-container': '#ECEEEA',
+        'surface-container-high': '#E7E9E5',
+        'surface-container-highest': '#E1E3DF',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#BFC9C1',
+        'inverse-surface': '#2E312F',
+        'inverse-on-surface': '#EFF1ED',
+        'inverse-primary': '#95D4B3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Proza Libre"', 'sans-serif'],
+        'body': ['"Proza Libre"', 'sans-serif'],
+        'label': ['"Proza Libre"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <a href="../login_tiffin_connect/code.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lunch_dining</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Tiffin Connect</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Local meals for campus life</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-2">
+          <a href="../student_workspace_tiffin_connect/code.html" class="rounded-full px-4 py-2 font-body text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Students</span>
+          </a>
+          <a href="../tiffin_maker_workspace_tiffin_connect/code.html" class="rounded-full px-4 py-2 font-body text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tiffin makers</span>
+          </a>
+          <a href="../delivery_partner_workspace_tiffin_connect/code.html" aria-current="page" class="rounded-full px-4 py-2 font-body text-label-lg bg-primary/10 text-primary">
+            <span data-design-text-token="label-lg">Delivery partners</span>
+          </a>
+        </nav>
+
+        <a href="../login_tiffin_connect/code.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface px-5 py-2.5 transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Switch role</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-10 flex flex-col gap-8">
+
+      <!-- Header + Partner Filter -->
+      <section class="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant/50 pb-6">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Your campus runs.
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Batched 15-minute campus drops grouped by hostel and faculty block.
+          </p>
+        </div>
+
+        <label class="flex flex-col gap-1 min-w-64">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Filter by delivery partner</span>
+          <select id="partner-filter" class="rounded-md bg-surface-container-lowest border border-outline-variant px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            <option value="All partners">All partners</option>
+            <option value="Awaiting capacity">Awaiting capacity</option>
+            <option value="Meera Patel">Meera Patel</option>
+            <option value="Kabir Singh">Kabir Singh</option>
+            <option value="Zoya Khan">Zoya Khan</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Batched Campus Run Cards -->
+      <section id="runs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Rendered by JS -->
+      </section>
+
+      <!-- How Batched Drops Work (moved from Landing Page) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-xl bg-surface-container-low border border-outline-variant/50 p-6 md:p-8">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span data-design-text-token="label-sm" class="inline-flex items-center w-fit gap-2 rounded-full bg-success-container text-on-success-container px-3.5 py-1 font-body text-label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_bike</span>
+            <span>FOR DELIVERY PARTNERS · 15-MIN BREAK DROPS</span>
+          </span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Batched campus runs, timed to lecture breaks.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            View batched campus runs by slot, check stop capacity, and mark drops delivered on the go. Every route matches student class schedules around North Campus (12:30 to 13:15).
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/60 p-4 flex flex-col gap-1.5">
+              <span class="material-symbols-outlined text-title-lg text-secondary-container" aria-hidden="true">event_available</span>
+              <h3 class="font-body text-title-md text-on-surface">Find a break</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Deliver right outside faculty blocks during 15-minute gaps.</p>
+            </div>
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant/60 p-4 flex flex-col gap-1.5">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">group</span>
+              <h3 class="font-body text-title-md text-on-surface">Batch hostel groups</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Groups like NORTH1 bundle multiple tiffins into one stop.</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-xl overflow-hidden border border-outline-variant/60 bg-surface-container-lowest shadow-sm">
+            <img src="images/hero_tiffin.png" alt="Freshly packed stainless steel tiffin boxes ready for campus delivery" class="w-full h-64 object-cover">
+            <div class="p-4 flex items-center justify-between gap-3 border-t border-outline-variant/40">
+              <div>
+                <p class="font-body text-title-md text-on-surface">15-min break drops</p>
+                <p class="font-body text-label-sm text-on-surface-variant">North Campus · 12:30 to 13:15</p>
+              </div>
+              <span class="font-mono text-mono-md rounded-full bg-surface-container-low px-3 py-1 text-on-surface tabular-nums">Up to 8 stops / run</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- One campus, three ways to take part (moved from Landing Page) -->
+      <section class="flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">One campus, three ways to take part</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Switch directly into another dedicated workspace—built separately for students, kitchens, and delivery runners.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <a href="../student_workspace_tiffin_connect/code.html" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col justify-between gap-5 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary">
+            <div class="flex flex-col gap-3">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+              </span>
+              <h3 class="font-body text-title-lg text-on-surface">For students</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Set your ₹ budget, pick a free 15-minute break slot, and share group deliveries with friends.</p>
+            </div>
+            <span class="inline-flex items-center gap-2 font-body text-label-lg text-primary">
+              <span>Find your tiffin</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="../tiffin_maker_workspace_tiffin_connect/code.html" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col justify-between gap-5 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary">
+            <div class="flex flex-col gap-3">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">skillet</span>
+              </span>
+              <h3 class="font-body text-title-lg text-on-surface">For tiffin makers</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Manage today&#39;s menu items, track the live prep queue, and read direct student feedback.</p>
+            </div>
+            <span class="inline-flex items-center gap-2 font-body text-label-lg text-primary">
+              <span>Open the kitchen</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <div class="h-full rounded-xl bg-primary/5 border-2 border-primary p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_bike</span>
+              </span>
+              <h3 class="font-body text-title-lg text-on-surface">For delivery partners</h3>
+              <p class="font-body text-body-md text-on-surface-variant">View batched campus runs by slot, check stop capacity, and mark drops delivered on the go.</p>
+            </div>
+            <span class="inline-flex items-center gap-2 font-body text-label-lg text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span>Current workspace</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-surface-container border-t border-outline-variant/60 py-8">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Tiffin Connect</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Sample data only. No live login, payments or database. Changes reset when you reload.
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="../login_tiffin_connect/code.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary">Sign in</a>
+          <a href="../student_workspace_tiffin_connect/code.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary">Students</a>
+          <a href="../tiffin_maker_workspace_tiffin_connect/code.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary">Tiffin makers</a>
+          <a href="../delivery_partner_workspace_tiffin_connect/code.html" class="font-body text-label-lg text-on-surface-variant hover:text-primary">Delivery partners</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var runs = [
+        {
+          id: 'run-1',
+          campus: 'North Campus · Mon 12:30',
+          partner: 'Meera Patel',
+          awaiting: true,
+          capacity: '1 / 8 stops',
+          stops: ['1. Dev Rao · Gwyer Hall (Homestyle Veg Thali)'],
+          delivered: false
+        },
+        {
+          id: 'run-2',
+          campus: 'North Campus · Mon 12:45',
+          partner: 'Kabir Singh',
+          awaiting: false,
+          capacity: '6 / 8 stops',
+          stops: [
+            '1. Aanya Sharma · Arts Faculty (Homestyle Veg Thali)',
+            '2. Isha Sen · Science Block (Chicken Curry & Rice)',
+            '3. Rohan Verma · Jubilee Hall (Paneer Protein Bowl)'
+          ],
+          delivered: false
+        },
+        {
+          id: 'run-3',
+          campus: 'North Campus · Mon 13:00',
+          partner: 'Zoya Khan',
+          awaiting: true,
+          capacity: '2 / 8 stops',
+          stops: [
+            '1. Kabir Mehta · Law Faculty (Paneer Protein Bowl)',
+            '2. Tara Joshi · Miranda Gate (Homestyle Veg Thali)'
+          ],
+          delivered: false
+        }
+      ];
+
+      function renderRuns() {
+        var filter = document.getElementById('partner-filter').value;
+        var grid = document.getElementById('runs-grid');
+        grid.innerHTML = '';
+
+        runs.filter(function (run) {
+          if (filter === 'All partners') return true;
+          if (filter === 'Awaiting capacity') return run.awaiting;
+          return run.partner === filter;
+        }).forEach(function (run) {
+          var card = document.createElement('article');
+          card.className = 'h-full rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-6 shadow-sm flex flex-col justify-between gap-5';
+
+          var stopsHtml = run.stops.map(function (s) {
+            return '<li class="rounded-md bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface border border-outline-variant/40">' + s + '</li>';
+          }).join('');
+
+          var statusPill = run.delivered
+            ? '<span class="rounded-full bg-success-container text-on-success-container px-3 py-1 font-body text-label-sm">Delivered</span>'
+            : '<span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-mono text-mono-md tabular-nums">' + run.capacity + '</span>';
+
+          var actionBtn = run.delivered
+            ? '<button type="button" disabled class="w-full rounded-full bg-surface-container text-on-surface-variant px-5 py-2.5 font-body text-label-lg opacity-75">Delivered</button>'
+            : '<button type="button" data-run-id="' + run.id + '" class="mark-delivered-btn w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change"><span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span><span>Mark delivered</span></button>';
+
+          card.innerHTML =
+            '<div class="flex flex-col gap-4">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="flex flex-col gap-0.5">' +
+                  '<h2 class="font-headline text-title-lg text-on-surface">' + run.campus + '</h2>' +
+                  '<p class="font-body text-label-sm text-on-surface-variant">Partner: ' + run.partner + '</p>' +
+                '</div>' +
+                statusPill +
+              '</div>' +
+              '<ul class="flex flex-col gap-2">' + stopsHtml + '</ul>' +
+            '</div>' +
+            '<footer class="pt-3 border-t border-outline-variant/40">' + actionBtn + '</footer>';
+
+          grid.appendChild(card);
+        });
+
+        document.querySelectorAll('.mark-delivered-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-run-id');
+            var target = runs.find(function (r) { return r.id === id; });
+            if (target) {
+              target.delivered = true;
+              renderRuns();
+            }
+          });
+        });
+      }
+
+      document.getElementById('partner-filter').addEventListener('change', renderRuns);
+      renderRuns();
+    })();
+  </script>
+
+
+</body></html>
